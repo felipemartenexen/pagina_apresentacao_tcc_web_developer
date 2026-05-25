@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TCC - Geração Automatizada de Relatórios e Análises Geoespaciais a partir de Linguagem Natural">
+    <title>GeoNL — TCC | Análises Geoespaciais por Linguagem Natural</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- =================== NAVBAR =================== -->
+    <nav class="navbar navbar-expand-lg fixed-top shadow-sm" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
+                <i class="bi bi-geo-alt-fill me-2 text-primary"></i>
+                GeoNL
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre o Projeto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#funcionalidades">Funcionalidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tecnologias">Tecnologias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#calculadora">Calculadora</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <button id="themeToggle" class="btn btn-outline-primary btn-sm" type="button" aria-label="Alternar tema claro/escuro">
+                            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                            <span id="themeLabel" class="ms-1">Escuro</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =================== HERO / APRESENTAÇÃO =================== -->
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="hero-badge mb-3">
+                        <i class="bi bi-stars me-1"></i>
+                        Trabalho de Conclusão de Curso
+                    </div>
+                    <h1 class="display-4 fw-bold mb-3">
+                        Geração Automatizada de
+                        <span class="text-gradient">Relatórios e Análises Geoespaciais</span>
+                    </h1>
+                    <h2 class="h5 text-muted mb-4">
+                        A partir de Linguagem Natural — perguntas em português, respostas em mapas.
+                    </h2>
+                    <p class="lead mb-4">
+                        Plataforma que une <strong>Processamento de Linguagem Natural</strong> e
+                        <strong>Sistemas de Informação Geográfica (SIG)</strong> para permitir que qualquer
+                        usuário, técnico ou não, gere mapas, gráficos e relatórios apenas descrevendo
+                        o que precisa em texto livre.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#sobre" class="btn btn-primary btn-lg">
+                            <i class="bi bi-rocket-takeoff me-1"></i> Conheça o projeto
+                        </a>
+                        <a href="#funcionalidades" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-grid me-1"></i> Ver funcionalidades
+                        </a>
+                    </div>
+
+                    <!-- Bloco de informações dinâmicas (TypeScript) -->
+                    <div class="hero-info mt-5 p-3 rounded-3 border">
+                        <div class="row text-center g-3">
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">Hoje é</small>
+                                <strong id="dataAtual" class="fs-6">—</strong>
+                            </div>
+                            <div class="col-md-6">
+                                <small class="text-muted d-block">Faltam para a entrega do TCC</small>
+                                <strong id="contadorDias" class="fs-6 text-primary">—</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 text-center">
+                    <img src="assets/hero-illustration.svg" alt="Ilustração: texto em linguagem natural sendo convertido em mapa e relatório geoespacial" class="img-fluid hero-image">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================== SOBRE O PROJETO =================== -->
+    <section id="sobre" class="py-5 section-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Sobre o Projeto</span>
+                <h2 class="display-6 fw-bold mt-2">Por que esse TCC importa?</h2>
+                <p class="text-muted col-lg-8 mx-auto">
+                    O acesso à informação geoespacial ainda é restrito a quem domina ferramentas como QGIS, ArcGIS
+                    ou linguagens como SQL e Python. Este projeto investiga como reduzir essa barreira
+                    através de Modelos de Linguagem aplicados ao domínio geoespacial.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="info-block text-center p-4 h-100">
+                        <i class="bi bi-chat-dots-fill display-5 text-primary mb-3"></i>
+                        <h5 class="fw-bold">Pergunta em texto</h5>
+                        <p class="text-muted small mb-0">
+                            "Mostre o desmatamento em Altamira nos últimos 5 anos" ou
+                            "Quais municípios do Pará tiveram mais focos de calor em 2025?"
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-block text-center p-4 h-100">
+                        <i class="bi bi-cpu-fill display-5 text-success mb-3"></i>
+                        <h5 class="fw-bold">Interpretação por IA</h5>
+                        <p class="text-muted small mb-0">
+                            Um Modelo de Linguagem identifica a intenção, as entidades geográficas
+                            e gera as consultas necessárias em fontes oficiais (INPE, IBGE, MapBiomas).
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-block text-center p-4 h-100">
+                        <i class="bi bi-file-earmark-bar-graph-fill display-5 text-warning mb-3"></i>
+                        <h5 class="fw-bold">Relatório pronto</h5>
+                        <p class="text-muted small mb-0">
+                            Mapa interativo, gráficos comparativos e um relatório textual em PDF
+                            entregues em segundos — prontos para gestores, jornalistas e pesquisadores.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== FUNCIONALIDADES =================== -->
+    <section id="funcionalidades" class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <span class="section-tag">Funcionalidades</span>
+                <h2 class="display-6 fw-bold mt-2">O que a plataforma faz</h2>
+                <p class="text-muted">Use os filtros abaixo para explorar por área.</p>
+            </div>
+
+            <!-- Filtros (controlados por TypeScript) -->
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="filtros">
+                <button class="btn btn-sm btn-primary filtro-btn" data-filtro="todos">Todos</button>
+                <button class="btn btn-sm btn-outline-primary filtro-btn" data-filtro="ia">IA / NLP</button>
+                <button class="btn btn-sm btn-outline-primary filtro-btn" data-filtro="geo">Geoespacial</button>
+                <button class="btn btn-sm btn-outline-primary filtro-btn" data-filtro="frontend">Frontend</button>
+                <button class="btn btn-sm btn-outline-primary filtro-btn" data-filtro="backend">Backend</button>
+                <button class="btn btn-sm btn-outline-primary filtro-btn" data-filtro="dados">Dados</button>
+            </div>
+
+            <!-- Cards (grid Bootstrap) -->
+            <div class="row g-4" id="cardsFuncionalidades">
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="ia">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-primary-subtle text-primary mb-3">
+                                <i class="bi bi-chat-square-text-fill"></i>
+                            </div>
+                            <span class="badge bg-primary-subtle text-primary mb-2">IA / NLP</span>
+                            <h5 class="card-title fw-bold">Consultas em Português</h5>
+                            <p class="card-text text-muted small">
+                                Interface conversacional onde o usuário descreve em linguagem natural
+                                a análise desejada, sem precisar dominar SQL, Python ou ferramentas SIG.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="geo">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-success-subtle text-success mb-3">
+                                <i class="bi bi-map-fill"></i>
+                            </div>
+                            <span class="badge bg-success-subtle text-success mb-2">Geoespacial</span>
+                            <h5 class="card-title fw-bold">Mapas Interativos</h5>
+                            <p class="card-text text-muted small">
+                                Geração automática de mapas temáticos com camadas vetoriais e raster,
+                                permitindo zoom, comparações temporais e exportação em diversos formatos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="dados">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-warning-subtle text-warning mb-3">
+                                <i class="bi bi-file-earmark-pdf-fill"></i>
+                            </div>
+                            <span class="badge bg-warning-subtle text-warning mb-2">Dados</span>
+                            <h5 class="card-title fw-bold">Relatórios Automatizados</h5>
+                            <p class="card-text text-muted small">
+                                Geração de relatórios em PDF com narrativa textual, mapas, tabelas
+                                e gráficos — tudo derivado da consulta original do usuário.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="geo">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-success-subtle text-success mb-3">
+                                <i class="bi bi-layers-fill"></i>
+                            </div>
+                            <span class="badge bg-success-subtle text-success mb-2">Geoespacial</span>
+                            <h5 class="card-title fw-bold">Integração com Fontes Oficiais</h5>
+                            <p class="card-text text-muted small">
+                                Conexão com APIs do INPE, IBGE, MapBiomas, TerraBrasilis e outras,
+                                garantindo dados confiáveis e atualizados para análises sérias.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="frontend">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-info-subtle text-info mb-3">
+                                <i class="bi bi-window-stack"></i>
+                            </div>
+                            <span class="badge bg-info-subtle text-info mb-2">Frontend</span>
+                            <h5 class="card-title fw-bold">Dashboard Responsivo</h5>
+                            <p class="card-text text-muted small">
+                                Painel acessível em desktop e celular, com histórico de consultas,
+                                favoritos e compartilhamento por link.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 card-item" data-categoria="backend">
+                    <div class="card h-100 shadow-sm border-0">
+                        <div class="card-body">
+                            <div class="card-icon bg-danger-subtle text-danger mb-3">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+                            <span class="badge bg-danger-subtle text-danger mb-2">Backend</span>
+                            <h5 class="card-title fw-bold">Pipeline Validado</h5>
+                            <p class="card-text text-muted small">
+                                Camada de validação que confere se a saída da IA condiz com os dados reais,
+                                evitando alucinações comuns em modelos de linguagem.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Mensagem quando filtro não retorna resultados -->
+            <p id="semResultados" class="text-center text-muted mt-4 d-none">
+                <i class="bi bi-search me-1"></i> Nenhuma funcionalidade encontrada para esta categoria.
+            </p>
+        </div>
+    </section>
+
+    <!-- =================== TECNOLOGIAS =================== -->
+    <section id="tecnologias" class="py-5 section-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Tecnologias</span>
+                <h2 class="display-6 fw-bold mt-2">Stack do projeto</h2>
+                <p class="text-muted">Ferramentas previstas para o desenvolvimento.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="tech-card text-center p-4 h-100">
+                        <i class="bi bi-braces-asterisk display-5 text-primary"></i>
+                        <h6 class="fw-bold mt-3">Python + FastAPI</h6>
+                        <p class="text-muted small mb-0">Backend e orquestração dos modelos de IA.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="tech-card text-center p-4 h-100">
+                        <i class="bi bi-globe-americas display-5 text-success"></i>
+                        <h6 class="fw-bold mt-3">PostGIS + Leaflet</h6>
+                        <p class="text-muted small mb-0">Banco geoespacial e renderização de mapas.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="tech-card text-center p-4 h-100">
+                        <i class="bi bi-robot display-5 text-warning"></i>
+                        <h6 class="fw-bold mt-3">LLMs + LangChain</h6>
+                        <p class="text-muted small mb-0">Interpretação de linguagem natural e RAG.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="tech-card text-center p-4 h-100">
+                        <i class="bi bi-bootstrap display-5 text-info"></i>
+                        <h6 class="fw-bold mt-3">Bootstrap + TS</h6>
+                        <p class="text-muted small mb-0">Interface responsiva e tipada no frontend.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== CALCULADORA DE ESFORÇO =================== -->
+    <section id="calculadora" class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-5">
+                    <span class="section-tag">Ferramenta</span>
+                    <h2 class="display-6 fw-bold mt-2">Calculadora de esforço</h2>
+                    <p class="text-muted">
+                        Use este pequeno utilitário para estimar quanto tempo de trabalho ainda resta
+                        para concluir uma etapa do projeto. Insira o número de tarefas e o tempo médio
+                        para cada uma.
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Implementado em <strong>TypeScript</strong> com funções tipadas e validação de entrada.
+                    </p>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="numTarefas" class="form-label small fw-semibold">
+                                        Número de tarefas
+                                    </label>
+                                    <input type="number" id="numTarefas" class="form-control" min="0" value="10">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="tempoMedio" class="form-label small fw-semibold">
+                                        Tempo médio por tarefa (horas)
+                                    </label>
+                                    <input type="number" id="tempoMedio" class="form-control" min="0" step="0.5" value="2">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="horasDia" class="form-label small fw-semibold">
+                                        Horas dedicadas por dia
+                                    </label>
+                                    <input type="number" id="horasDia" class="form-control" min="0.5" step="0.5" value="3">
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end">
+                                    <button id="calcularBtn" class="btn btn-primary w-100">
+                                        <i class="bi bi-calculator me-1"></i> Calcular
+                                    </button>
+                                </div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <div id="resultadoCalculo" class="alert alert-light border mb-0" role="alert">
+                                Preencha os campos e clique em <strong>Calcular</strong> para ver a estimativa.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== BENEFÍCIOS =================== -->
+    <section id="beneficios" class="py-5 section-alt">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="section-tag">Benefícios & Diferenciais</span>
+                <h2 class="display-6 fw-bold mt-2">Impacto esperado</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-people-fill text-primary fs-2"></i>
+                            <h5 class="fw-bold mt-3">Democratização</h5>
+                            <p class="text-muted small mb-0">
+                                Permite que jornalistas, gestores públicos e ONGs façam análises
+                                geoespaciais sem precisar de equipe técnica especializada.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-stopwatch-fill text-success fs-2"></i>
+                            <h5 class="fw-bold mt-3">Agilidade</h5>
+                            <p class="text-muted small mb-0">
+                                Reduz de horas para segundos o tempo de produção de relatórios que
+                                hoje exigem múltiplas etapas manuais de coleta e processamento.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <i class="bi bi-tree-fill text-warning fs-2"></i>
+                            <h5 class="fw-bold mt-3">Aplicação Amazônica</h5>
+                            <p class="text-muted small mb-0">
+                                Foco em demandas reais do território amazônico: monitoramento de
+                                desmatamento, queimadas, infraestrutura e indicadores sociais.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="footer w-100">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <h5 class="fw-bold mb-3">
+                        <i class="bi bi-geo-alt-fill me-2"></i> GeoNL
+                    </h5>
+                    <p class="small mb-0 opacity-75">
+                        Projeto de TCC em desenvolvimento — Geração Automatizada de Relatórios
+                        e Análises Geoespaciais a partir de Linguagem Natural.
+                    </p>
+                </div>
+
+                <div class="col-lg-5">
+                    <h6 class="fw-bold mb-3">Acadêmico</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="mb-2"><i class="bi bi-person-circle me-2"></i><strong>Luiz Felipe Morais Martenexen</strong></li>
+                        <li class="mb-2"><i class="bi bi-mortarboard-fill me-2"></i>Pós-Graduação em Desenvolvimento Web e Mobile</li>
+                        <li class="mb-2"><i class="bi bi-calendar3 me-2"></i>Turma 2026 — RPBGPPOS (EAD)</li>
+                        <li class="mb-2"><i class="bi bi-laptop me-2"></i>Modalidade a Distância</li>
+                    </ul>
+                </div>
+            </div>
+
+            <hr class="my-4 opacity-25">
+            <div class="text-center small opacity-75">
+                © <span id="anoAtual">2026</span> — Projeto desenvolvido para fins acadêmicos.
+                Feito com Bootstrap 5 + TypeScript.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS compilado do TypeScript -->
+    <script src="dist/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "tcc-geonl-landing",
+  "version": "1.0.0",
+  "description": "Página de apresentação do TCC — Geração Automatizada de Relatórios e Análises Geoespaciais a partir de Linguagem Natural",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx http-server -p 8080 -o"
+  },
+  "keywords": [
+    "tcc",
+    "bootstrap",
+    "typescript",
+    "geoespacial",
+    "nlp"
+  ],
+  "author": "Luiz Felipe Morais Martenexen",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

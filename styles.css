@@ -1,0 +1,177 @@
+/* ============================================================
+   ESTILOS PERSONALIZADOS — Complementam o Bootstrap
+   ============================================================ */
+
+:root {
+    --geo-primary: #0d6efd;
+    --geo-accent: #14b8a6;
+    --geo-dark: #0a1929;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    padding-top: 76px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ============ NAVBAR ============ */
+#mainNavbar {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    transition: background-color .3s ease;
+}
+[data-bs-theme="dark"] #mainNavbar {
+    background-color: rgba(15, 23, 42, 0.92);
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    letter-spacing: -.5px;
+}
+
+/* ============ HERO ============ */
+.hero-section {
+    padding: 5rem 0 4rem;
+    background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 50%, #ecfdf5 100%);
+    overflow: hidden;
+}
+[data-bs-theme="dark"] .hero-section {
+    background: linear-gradient(135deg, #0c1e35 0%, #0f2a2a 50%, #0a2118 100%);
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    background: rgba(13, 110, 253, 0.1);
+    color: var(--geo-primary);
+    font-size: .8rem;
+    font-weight: 600;
+    border: 1px solid rgba(13, 110, 253, 0.2);
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, #0d6efd 0%, #14b8a6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-image {
+    max-width: 90%;
+    filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-15px); }
+}
+
+.hero-info {
+    background-color: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+}
+[data-bs-theme="dark"] .hero-info {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ============ SEÇÕES ============ */
+.section-alt {
+    background-color: #f8f9fa;
+}
+[data-bs-theme="dark"] .section-alt {
+    background-color: #0a1626;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: .25rem .75rem;
+    background: rgba(13, 110, 253, 0.1);
+    color: var(--geo-primary);
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+/* ============ CARDS ============ */
+.card {
+    transition: transform .25s ease, box-shadow .25s ease;
+    border-radius: .85rem;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+}
+
+.card-icon {
+    width: 52px; height: 52px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.info-block {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    transition: transform .25s ease;
+}
+.info-block:hover { transform: translateY(-3px); }
+[data-bs-theme="dark"] .info-block {
+    background-color: #1a2533;
+}
+
+.tech-card {
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: all .25s ease;
+}
+.tech-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--geo-primary);
+    box-shadow: 0 6px 20px rgba(13, 110, 253, 0.12);
+}
+[data-bs-theme="dark"] .tech-card {
+    background-color: #1a2533;
+    border-color: rgba(255,255,255,0.05);
+}
+
+/* ============ FILTROS ============ */
+.filtro-btn {
+    transition: all .2s ease;
+    border-radius: 999px;
+    padding: .35rem 1rem;
+}
+
+/* ============ FOOTER ============ */
+.footer {
+    background: linear-gradient(135deg, #0a1929 0%, #0f2a2a 100%);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color .2s ease;
+}
+.footer-link:hover { color: #14b8a6; }
+
+/* ============ ANIMAÇÃO DE TRANSIÇÃO DE TEMA ============ */
+body, .card, .info-block, .tech-card, #mainNavbar, .hero-section, .section-alt {
+    transition: background-color .35s ease, color .35s ease, border-color .35s ease;
+}
+
+/* ============ RESPONSIVIDADE ============ */
+@media (max-width: 768px) {
+    .hero-section { padding: 3rem 0 2rem; }
+    .display-4 { font-size: 2.2rem; }
+    body { padding-top: 70px; }
+}
